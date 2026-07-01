@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burnout & Nervous System Diagnostic</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --surface: #0f172a;
+            --surface-container: #1e293b;
+            --surface-container-high: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface);
+            color: var(--text-main);
+        }
+
+        .font-header {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .metric-progress {
+            transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--surface-container-high);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-800 bg-slate-950/50 py-4 px-6 sticky top-0 z-50 backdrop-blur">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="material-icons text-indigo-500 text-3xl">psychology</span>
+                <div>
+                    <h1 class="font-header text-xl font-bold tracking-tight text-white">Nervous System & Burnout Diagnostic</h1>
+                    <p class="text-xs text-slate-400">High-Resolution Somatic & Relational Engine</p>
+                </div>
+            </div>
+            <button onclick="resetDiagnostic()" class="flex items-center gap-2 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2 px-4 rounded-lg transition-all border border-slate-700/50">
+                <span class="material-icons text-sm">refresh</span>
+                Restart Diagnostic
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Panel: Dynamic Quiz Interface -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Welcome Card -->
+                <div id="welcome-card" class="glass-panel p-8 rounded-2xl shadow-xl space-y-6">
+                    <div class="space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            Objective Assessment
+                        </span>
+                        <h2 class="font-header text-3xl font-bold text-white tracking-tight leading-tight">Identify the exact mechanic blocking your nervous system.</h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                            Burnout isn't a lack of motivation, character flaw, or sheer laziness. It is a predictable, biological protection mechanism triggered by chronic sympathetic redlining or dorsal freeze loops. 
+                        </p>
+                        <p class="text-slate-400 text-xs">
+                            This clinical, direct assessment evaluates somatic load, purpose alignment, and defensive coping mechanics to output your tailored biological profile and re-calibration protocol.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800/80 space-y-2">
+                        <h3 class="text-xs font-bold text-slate-300 uppercase tracking-widest flex items-center gap-2">
+                            <span class="material-icons text-indigo-400 text-sm">analytics</span> What we measure:
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-400">
+                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> Somatic Load (System Fatigue)</div>
+                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Outlet Deficit (Trapped Pressure)</div>
+                            <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Active Relational Defenses</div>
+                        </div>
+                    </div>
+
+                    <button onclick="startDiagnostic()" class="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-4 px-6 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                        Begin Diagnostics
+                        <span class="material-icons">arrow_forward</span>
+                    </button>
+                </div>
+
+                <!-- Active Question Card -->
+                <div id="question-card" class="hidden glass-panel p-6 md:p-8 rounded-2xl shadow-xl space-y-6">
+                    <!-- Progress Bar -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span id="question-index-label" class="text-indigo-400 font-semibold tracking-wider uppercase">Pillar 1: Kinetic baseline</span>
+                            <span id="question-progress-text" class="text-slate-400">Step 1 of 4</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                            <div id="progress-indicator" class="h-full bg-indigo-500 metric-progress rounded-full" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="space-y-2">
+                        <h3 id="question-text" class="font-header text-xl md:text-2xl font-bold text-white leading-snug">
+                            How does your energy baseline feel today?
+                        </h3>
+                        <p id="question-context" class="text-xs md:text-sm text-slate-400 italic">
+                            This isolates whether your biology is running hot, running cold, or whipping rapidly between extremes.
+                        </p>
+                    </div>
+
+                    <!-- Answers Container -->
+                    <div id="options-container" class="space-y-4">
+                        <!-- Dynamic Options Loaded Via JS -->
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div id="result-card" class="hidden space-y-8 animate-[fadeIn_0.5s_ease-out]">
+                    <!-- Main Diagnostic Result Box -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl shadow-2xl border border-indigo-500/20 relative overflow-hidden">
+                        <div class="absolute -right-16 -top-16 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        
+                        <div class="space-y-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                Diagnostic Complete
+                            </span>
+                            <h2 class="font-header text-xs text-slate-400 uppercase tracking-widest font-bold">Your Primary Burnout Profile:</h2>
+                            <h3 id="result-title" class="font-header text-2xl md:text-3xl font-bold text-indigo-400 tracking-tight">The Pressurized Martyr with an Empty Valve</h3>
+                            <p id="result-tagline" class="text-sm text-slate-300 border-l-2 border-indigo-500 pl-4 italic">
+                                "High Somatic Redlining combined with chronic transactional over-functioning and an absence of physical relief valves."
+                            </p>
+                        </div>
+
+                        <!-- Technical Profile -->
+                        <div class="mt-8 space-y-4">
+                            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-widest flex items-center gap-2">
+                                <span class="material-icons text-indigo-400 text-sm">science</span> Biological & Systemic Analysis:
+                            </h4>
+                            <p id="result-analysis" class="text-sm text-slate-300 leading-relaxed">
+                                Your nervous system is locked in high-arousal sympathetic redlining. You have trained your brain to bypass basic signals of exhaustion in favor of constant responsibility and providorship. Because you have zero active release pathways, the stress is turning inward—rotting into physiological irritability and emotional lockdown.
+                            </p>
+                        </div>
+
+                        <!-- Relationship Impact Section -->
+                        <div class="mt-8 p-5 bg-red-950/20 border border-red-900/30 rounded-xl space-y-3">
+                            <h4 class="text-xs font-bold text-red-400 uppercase tracking-widest flex items-center gap-2">
+                                <span class="material-icons text-sm">favorite</span> Relational Mechanics & The Partner Loop:
+                            </h4>
+                            <p id="result-relation" class="text-sm text-slate-300 leading-relaxed">
+                                Under extreme pressure, you hide in "The Fortress" to protect your dying battery, but immediately seek instant validation or sex as a mechanical stress-relief pump. Since your partner is also running dry from navigating your silent phases, your sudden spikes for physical release feel like a demand rather than connection, triggering a defensive wall on both sides.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Targeted Re-Calibration Protocol -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl shadow-xl space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="p-3 bg-indigo-500/10 rounded-xl border border-indigo-500/20 text-indigo-400">
+                                <span class="material-icons text-2xl">construction</span>
+                            </div>
+                            <div>
+                                <h3 class="font-header text-lg font-bold text-white">Targeted Re-Calibration Protocol</h3>
+                                <p class="text-xs text-slate-400">Do not try to fix your thinking. Change the somatic inputs.</p>
+                            </div>
+                        </div>
+
+                        <div id="protocol-steps-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Dynamic protocol steps go here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons at bottom -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="resetDiagnostic()" class="flex-1 flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-4 px-6 rounded-xl border border-slate-700 transition-all">
+                            <span class="material-icons">refresh</span>
+                            Retake Assessment
+                        </button>
+                        <button onclick="window.print()" class="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-4 px-6 rounded-xl shadow-lg transition-all">
+                            <span class="material-icons">print</span>
+                            Export & Print Diagnosis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Live System Vitals Dashboard -->
+            <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+                <div class="glass-panel p-6 rounded-2xl shadow-xl space-y-6">
+                    <div class="flex items-center gap-2.5 pb-4 border-b border-slate-800">
+                        <span class="material-icons text-emerald-400 animate-pulse">sensors</span>
+                        <div>
+                            <h3 class="font-header text-sm font-bold text-white tracking-wide uppercase">Live Diagnostics Dashboard</h3>
+                            <p class="text-xs text-slate-400">Calculated Stress Allocation Metrics</p>
+                        </div>
+                    </div>
+
+                    <!-- Metric 1: Somatic Load -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-red-400"></span> Somatic Load
+                            </span>
+                            <span id="stat-somatic" class="font-mono text-slate-400 font-semibold">0%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                            <div id="bar-somatic" class="h-full bg-red-500 metric-progress rounded-full" style="width: 0%;"></div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 italic leading-snug">Tracks raw physiological stress, hyper-vigilance levels, and nervous system fatigue.</p>
+                    </div>
+
+                    <!-- Metric 2: Outlet Deficit -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span> Outlet Deficit
+                            </span>
+                            <span id="stat-outlet" class="font-mono text-slate-400 font-semibold">0%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                            <div id="bar-outlet" class="h-full bg-amber-500 metric-progress rounded-full" style="width: 0%;"></div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 italic leading-snug">The ratio of heavy transactional routines compared to active release valves/outlets.</p>
+                    </div>
+
+                    <!-- Metric 3: Purpose Void -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Purpose Void
+                            </span>
+                            <span id="stat-purpose" class="font-mono text-slate-400 font-semibold">0%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden">
+                            <div id="bar-purpose" class="h-full bg-indigo-500 metric-progress rounded-full" style="width: 0%;"></div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 italic leading-snug">Measures cognitive misalignment—doing shallow work while hungry for legacy output.</p>
+                    </div>
+
+                    <!-- Active Defense Mode Indicator -->
+                    <div class="pt-4 border-t border-slate-800 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Estimated Defense Mechanism:</h4>
+                        <div id="defense-badge" class="flex items-center gap-2 px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-400">
+                            <span class="material-icons text-slate-500 text-sm">lock</span>
+                            <span>System Status: Measuring Baselines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950/80 py-6 px-6 mt-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto space-y-2">
+            <p>© 2026 Burnout & Somatic Re-Calibration Diagnostics. Built for couples seeking high-resolution biological clarity.</p>
+            <p class="text-[10px] text-slate-600">Disclaimer: This self-assessment is designed for self-reflection and nervous system tracking. It is not a substitute for clinical medical advice or trauma therapy.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global State Tree
+        const state = {
+            currentStep: 0, // 0 = welcome, 1-4 = active, 5 = results
+            somaticLoad: 0,
+            outletDeficit: 0,
+            purposeVoid: 0,
+            relationalDefense: 'None', // 'Martyr', 'Fortress', 'Wall'
+            path: 'START', // 'A' (Overdrive), 'B' (Avoidance), 'C' (Whiplash)
+        };
+
+        // Dynamic Question Database with branching steps
+        const questionFlow = {
+            1: {
+                title: "Pillar 1: Kinetic baseline",
+                context: "This isolates whether your biology is running hot, running cold, or whipping rapidly between extremes.",
+                question: "When you are hit with a heavy wave of stress or workload, what is your default physiological reaction?",
+                options: [
+                    {
+                        text: "The Redline: I become intensely restless. My chest tightens, my fuse gets short, and I feel a frantic need to fix or move something immediately.",
+                        sub: "High Sympathetic Arousal / Redlining",
+                        weight: { somaticLoad: 1, path: 'A' }
+                    },
+                    {
+                        text: "The Deep Freeze: I shut down. My body feels incredibly heavy, and I logically know what I must do but I am physically pinned to the couch staring at a screen.",
+                        sub: "Dorsal Vagal Shutdown / System Freeze",
+                        weight: { somaticLoad: 1, outletDeficit: 1, path: 'B' }
+                    },
+                    {
+                        text: "The Oscillating Burnout: I push through on pure willpower for days, redlining my engine, and then completely crash into a vegetative state where I am useless for 48 hours.",
+                        sub: "Extreme Mixed-State Whiplash Loop",
+                        weight: { somaticLoad: 2, path: 'C' }
+                    }
+                ]
+            },
+            2: {
+                title: "Pillar 2: The Loop Cycle",
+                context: "This tracks your secondary cognitive behaviors. Notice how your response is conditioned by your somatic baseline.",
+                // Questions dynamically set via getStep2Data()
+            },
+            3: {
+                title: "Pillar 3: The Decompression Audit",
+                context: "If your day-to-day routine lacks active release valves, accumulated energy is forced to leak out sideways.",
+                question: "How do your primary physical, creative, or mental outlets look right now?",
+                options: [
+                    {
+                        text: "Active & Kinetic: I regularly lift heavy, sweat, build with my hands, or engage in a non-transactional creative craft.",
+                        sub: "Active Relief Valve Open",
+                        weight: { outletDeficit: 0 }
+                    },
+                    {
+                        text: "The Transactional Trap: My only 'rest' is running errands, managing life admin, or doing chores. Everything is functional.",
+                        sub: "Routine-Locked / Core Deficit",
+                        weight: { outletDeficit: 1, purposeVoid: 1 }
+                    },
+                    {
+                        text: "Zero Active Valve: I have no hobbies. When I 'relax', I passively consume media (TV/web) or use sensory patches (caffeine, smoking, scrolling) to pass out.",
+                        sub: "Accumulated Pressure / Valve Blocked",
+                        weight: { outletDeficit: 2 }
+                    }
+                ]
+            },
+            4: {
+                title: "Pillar 4: Relational Defenses",
+                context: "When your internal pressure cooker runs dry of energy, how do you treat those closest to you?",
+                question: "What does your hyper-independence look like when you hit your absolute limit?",
+                options: [
+                    {
+                        text: "The Resentful Martyr: I keep saying yes, over-functioning, and carrying the weight of multiple roles, while secretly resenting everyone for not seeing how tired I am.",
+                        sub: "Over-Responsibility / Savior Strategy",
+                        weight: { relationalDefense: 'Martyr' }
+                    },
+                    {
+                        text: "The Silent Fortress: I pull inward, go quiet, and go completely mute. I convince myself that I am the only safe bet and showing struggle makes me look weak.",
+                        sub: "Dorsal Isolation / Screen-Shielding",
+                        weight: { relationalDefense: 'Fortress' }
+                    },
+                    {
+                        text: "The Defensive Wall: When people try to get close or check on me, I get highly defensive, speak with an edge in my voice, or pick minor fights to force distance.",
+                        sub: "Systemic Armor / Space Creation",
+                        weight: { relationalDefense: 'Wall' }
+                    }
+                ]
+            }
+        };
+
+        // Helper function to return dynamic Question 2 details based on Question 1 Path
+        function getStep2Data() {
+            if (state.path === 'A') {
+                return {
+                    question: "The Overdrive Loop: When you feel your engine redlining, what is your default coping behavior?",
+                    options: [
+                        {
+                            text: "The Productivity Trap: I double down, clean the house, respond to emails immediately, and refuse to drop any plates even if I feel dizzy with exhaustion.",
+                            sub: "Rigid Perfectionism / Workaholism",
+                            weight: { purposeVoid: 1, somaticLoad: 1 }
+                        },
+                        {
+                            text: "Performative Labor: I keep working but I am just moving paper or spinning wheels. I am terrified of stopped motion, so I fake progress.",
+                            sub: "Anxious Motion / Energy Leakage",
+                            weight: { outletDeficit: 1 }
+                        }
+                    ]
+                };
+            } else if (state.path === 'B') {
+                return {
+                    question: "The Avoidance Loop: When you slide down into the heavy 'freeze' state, what happens?",
+                    options: [
+                        {
+                            text: "Passive Dissociation: I scroll on my phone for hours, feeling trapped behind my own eyes. I feel intense guilt but cannot force myself to turn it off.",
+                            sub: "Sensory Numbing / App Lockout",
+                            weight: { outletDeficit: 2 }
+                        },
+                        {
+                            text: "Dorsal Sleep Shutdown: I sleep for 9-11 hours or take massive naps, but I wake up feeling even more lead-heavy and physically unmotivated.",
+                            sub: "Somatic Escape State",
+                            weight: { somaticLoad: 1, outletDeficit: 1 }
+                        }
+                    ]
+                };
+            } else {
+                return {
+                    question: "The Whiplash Loop: How do you bypass the 48-hour crash to keep functioning?",
+                    options: [
+                        {
+                            text: "Synthetic Fueling: I aggressively spike my system with heavy caffeine, fast nicotine/vapes, quick carbs, or smoking to force my body to stay upright.",
+                            sub: "Adrenal Hijacking / Artificial Fueling",
+                            weight: { somaticLoad: 2 }
+                        },
+                        {
+                            text: "Cyclical Panic: I hide until the physical crash passes, and the second I wake up with 10% battery, I immediately rush to overcompensate for 'lost time'.",
+                            sub: "Whiplash Guilt Drive",
+                            weight: { purposeVoid: 1, somaticLoad: 1 }
+                        }
+                    ]
+                };
+            }
+        }
+
+        // Initialize UI panels
+        function startDiagnostic() {
+            state.currentStep = 1;
+            document.getElementById('welcome-card').classList.add('hidden');
+            document.getElementById('question-card').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Render Active Question
+        function renderQuestion() {
+            const step = state.currentStep;
+            let stepData;
+            
+            if (step === 2) {
+                stepData = getStep2Data();
+            } else {
+                stepData = questionFlow[step];
+            }
+
+            // Update DOM
+            document.getElementById('question-index-label').innerText = `${questionFlow[step].title || 'Assessment'}`;
+            document.getElementById('question-progress-text').innerText = `Step ${step} of 4`;
+            document.getElementById('progress-indicator').style.width = `${step * 25}%`;
+            document.getElementById('question-text').innerText = stepData.question || questionFlow[step].question;
+            document.getElementById('question-context').innerText = questionFlow[step].context;
+
+            // Generate Options Elements
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            stepData.options.forEach((opt, index) => {
+                const button = document.createElement('button');
+                button.className = "w-full text-left bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-indigo-500/50 rounded-xl p-5 transition-all duration-200 shadow-sm flex flex-col gap-2 group hover:-translate-y-0.5";
+                button.onclick = () => selectOption(opt);
+                
+                button.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-slate-800 group-hover:bg-indigo-600/20 group-hover:border-indigo-500 border border-slate-700 flex items-center justify-center text-xs text-slate-400 group-hover:text-indigo-400 font-bold shrink-0 transition-all">
+                            ${String.fromCharCode(65 + index)}
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-sm md:text-base font-medium text-slate-100 leading-normal group-hover:text-white transition-colors">${opt.text}</p>
+                            <span class="inline-flex items-center text-[10px] md:text-xs font-semibold tracking-wide uppercase px-2 py-0.5 rounded bg-slate-950 text-indigo-400 border border-slate-800">
+                                ${opt.sub}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                optionsContainer.appendChild(button);
+            });
+
+            updateDashboardUI();
+        }
+
+        // Process Choice Selection
+        function selectOption(opt) {
+            // Apply Weights
+            if (opt.weight) {
+                if (opt.weight.somaticLoad) state.somaticLoad += opt.weight.somaticLoad;
+                if (opt.weight.outletDeficit) state.outletDeficit += opt.weight.outletDeficit;
+                if (opt.weight.purposeVoid) state.purposeVoid += opt.weight.purposeVoid;
+                if (opt.weight.path) state.path = opt.weight.path;
+                if (opt.weight.relationalDefense) state.relationalDefense = opt.weight.relationalDefense;
+            }
+
+            // Move Forward
+            if (state.currentStep < 4) {
+                state.currentStep++;
+                renderQuestion();
+            } else {
+                state.currentStep = 5;
+                showResults();
+            }
+        }
+
+        // Real-Time Dashboard Updates
+        function updateDashboardUI() {
+            // Map values dynamically to 100% cap
+            const somaticPct = Math.min((state.somaticLoad / 4) * 100, 100);
+            const outletPct = Math.min((state.outletDeficit / 4) * 100, 100);
+            const purposePct = Math.min((state.purposeVoid / 2) * 100, 100);
+
+            // Update text labels
+            document.getElementById('stat-somatic').innerText = `${Math.round(somaticPct)}%`;
+            document.getElementById('stat-outlet').innerText = `${Math.round(outletPct)}%`;
+            document.getElementById('stat-purpose').innerText = `${Math.round(purposePct)}%`;
+
+            // Update Progress bar widths
+            document.getElementById('bar-somatic').style.width = `${somaticPct}%`;
+            document.getElementById('bar-outlet').style.width = `${outletPct}%`;
+            document.getElementById('bar-purpose').style.width = `${purposePct}%`;
+
+            // Update Defense Mechanism Badge with styled colors
+            const defenseBadge = document.getElementById('defense-badge');
+            let defenseHTML = '';
+            
+            if (state.relationalDefense === 'Martyr') {
+                defenseHTML = `<span class="material-icons text-amber-400 text-sm">shield</span><span class="text-amber-400 font-semibold">Active: The Resentful Martyr Mode</span>`;
+                defenseBadge.className = "flex items-center gap-2 px-3 py-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs";
+            } else if (state.relationalDefense === 'Fortress') {
+                defenseHTML = `<span class="material-icons text-red-400 text-sm">lock</span><span class="text-red-400 font-semibold">Active: The Silent Fortress Mode</span>`;
+                defenseBadge.className = "flex items-center gap-2 px-3 py-2.5 bg-red-500/10 border border-red-500/20 rounded-xl text-xs";
+            } else if (state.relationalDefense === 'Wall') {
+                defenseHTML = `<span class="material-icons text-rose-500 text-sm">dangerous</span><span class="text-rose-500 font-semibold">Active: The Defensive Wall Mode</span>`;
+                defenseBadge.className = "flex items-center gap-2 px-3 py-2.5 bg-rose-500/10 border border-rose-500/20 rounded-xl text-xs";
+            } else {
+                defenseHTML = `<span class="material-icons text-slate-500 text-sm">tune</span><span>Establishing Somatic Baseline...</span>`;
+                defenseBadge.className = "flex items-center gap-2 px-3 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-slate-400";
+            }
+            defenseBadge.innerHTML = defenseHTML;
+        }
+
+        // Dynamic Outcome Compilation Logic (The 6 Outcomes Matrix)
+        function showResults() {
+            document.getElementById('question-card').classList.add('hidden');
+            document.getElementById('result-card').classList.remove('hidden');
+
+            updateDashboardUI();
+
+            const isHighSomatic = state.somaticLoad >= 2;
+            const isHighDeficit = state.outletDeficit >= 2;
+            const isHighPurpose = state.purposeVoid >= 1;
+            const defense = state.relationalDefense;
+
+            let finalProfile = {};
+
+            // Outcome Mapping Matrix
+            if (defense === 'Martyr' && isHighSomatic) {
+                finalProfile = {
+                    title: "The Ticking Pressure Cooker (The Pressurized Martyr)",
+                    tagline: "High Somatic Redlining combined with chronic over-responsibility and a complete absence of physical release valves.",
+                    analysis: "Your biology is trapped in a constant high-arousal sympathetic state. You treat work, chores, and providing as mandatory survival duties. Because you have no active physical release pathways, the emotional stress turns inward—making your muscles tight, your sleep restless, and your brain constantly scanning for errors. You carry the weight of multiple roles, yet resent that nobody steps in to lift them from you.",
+                    relation: "You constantly over-function for your partner and handle life admin, but because you are running dry, you secretely feel empty. When your system hits zero, you pull into the 'Fortress' for absolute silence. Then, you try to use immediate physical intimacy or quick somatic spikes (smoking/vapes) to force a fast reset, which backfires because your partner's cup is also completely empty from walking on eggshells.",
+                    protocols: [
+                        {
+                            title: "5-Minute Living Room Heavy Lifts",
+                            desc: "Do not wait to go to a crowded commercial gym when you are too tired. Bring heavy dumbbells home. Commit to just 5 minutes of heavy deadlifts or kettlebell swings to physically discharge accumulated motor stress."
+                        },
+                        {
+                            title: "The Low-Demand Silence Buffer",
+                            desc: "When coming home, schedule a 15-minute complete silent buffer before interacting or executing household tasks. Bypasses the urge to step immediately into 'fixing' or 'organizing' mode."
+                        },
+                        {
+                            title: "Liquid Calorie Density",
+                            desc: "Deep burnout kills appetite. Chewable meals feel exhausting. Supplement calories with a nutrient-dense shake (peanut butter, banana, whey) to force weight/mass retention without stressing your digestive system."
+                        }
+                    ]
+                };
+            } else if (defense === 'Fortress' && isHighDeficit) {
+                finalProfile = {
+                    title: "The Silent Submarine (Dorsal Freeze & Sensory Lockout)",
+                    tagline: "High Outlet Drought paired with complete dorsal vagal system shutdown and screen-shielded isolation.",
+                    analysis: "Your system has tripped its chemical circuit breaker. To survive the redlining, your body has dropped into a 'dorsal vagal freeze'—which mimics deep depression or a total loss of ambition. You feel physically heavy, like you're moving through cold mud, and use scrolling or sleep as a shield. The lack of active kinetic outlets is keeping you trapped in this heavy gray state.",
+                    relation: "You go completely cold and unresponsive. When your partner attempts to check on you, your brain registers it as a demand for energy you do not have. This causes you to stay behind the screen or drop into sleep. Because you are too tired to communicate, you seek physical release (initiating sex) as an effortless shortcut to feeling grounded, without putting in the verbal connection first.",
+                    protocols: [
+                        {
+                            title: "Thermal Kinetic Shock",
+                            desc: "You cannot think your way out of a dorsal freeze. Use thermal contrast. A 2-minute ice-cold shower or holding frozen ice cubes in your hands signals sudden safety to the autonomic nervous system, breaking the freeze."
+                        },
+                        {
+                            title: "Spontaneous 5-Min Walk",
+                            desc: "Ditch the idea of a massive workout. Walk out the door right now for a 5-minute fast-paced walk. The rhythmic motion recalibrates spatial scanning and breaks the physical paralysis."
+                        },
+                        {
+                            title: "Low-Thought Creative Projects",
+                            desc: "Pick up a simple, tactile task that requires your hands but zero mental pressure (car detailing, organizing single drawers, building model blocks). Takes your overthinking brain offline entirely."
+                        }
+                    ]
+                };
+            } else if (defense === 'Wall' && isHighSomatic) {
+                finalProfile = {
+                    title: "The Cornered Sentinel (Adrenaline-Driven Fight Guard)",
+                    tagline: "Wired-but-tired somatic redlining combined with defensive aggression to protect limited personal territory.",
+                    analysis: "You are living in constant fight-or-flight. Because you have no healthy, physical channel to exhaust this adrenaline, your brain treats your immediate environment as hostile. Minor spatial details—clutter, noisy rooms, text notifications—trigger an instant survival threat. Your body is incredibly tense, and you are perpetually prepared to defend your boundaries.",
+                    relation: "Your fuse is practically nonexistent. When your partner asks simple questions or shows concern, you hear an interrogation and snap to protect your autonomy. You pick trivial, circular fights to build a safe defensive distance. This leaves your partner feeling terrified of walking on eggshells, creating a massive relational fracture.",
+                    protocols: [
+                        {
+                            title: "Aggressive Kinetic Discharge",
+                            desc: "Your system is loaded with raw defensive motor energy. Punch a heavy bag, run uphill until your lungs burn, or do high-intensity intervals. You must physically burn off the trapped adrenaline before you can speak calmly."
+                        },
+                        {
+                            title: "Spatial De-Cluttering Priority",
+                            desc: "Your brain is hyper-vigilantly scanning the room. Clean and simplify your immediate workspace and bedside table. Eliminating visual variables immediately drops your somatic threat baseline."
+                        },
+                        {
+                            title: "Sensory Isolation (Loops/Brown Noise)",
+                            desc: "Block out background audio with loops or deep brown noise. Reducing auditory data inputs stops your Reticular Activating System from constantly scanning for threats."
+                        }
+                    ]
+                };
+            } else if (isHighPurpose) {
+                finalProfile = {
+                    title: "The Existential Cage (Value & Labor Misalignment)",
+                    tagline: "Transactional daily routines draining the psyche while legacy/purpose drives are completely starved.",
+                    analysis: "Your burnout is existential. Your daily work feels like a hollow hamster wheel—just trading hours to pay bills. Because you carry a high drive to build, influence, or leave a lasting legacy, wasting your energy on superficial administrative tasks registers in your brain as a threat to your potential, triggering intense, quiet anger.",
+                    relation: "You bring your existential weight home, acting completely checked out or cynical. You treat home life as another 'to-do list'. Since your career isn't yielding pride, you hyper-focus on survival/money tasks and shut out emotional intimacy, making your partner feel like a roommate in a sterile, survival-only business partnership.",
+                    protocols: [
+                        {
+                            title: "The Splatter Draft Protocol",
+                            desc: "You are paralyzed by perfectionism. Lower the bar to zero. Spend 15 minutes writing the messiest, worst, most unpolished version of your business idea, project, or writing. Stop editing while you create."
+                        },
+                        {
+                            title: "Value-Anchored Micro-Dosing",
+                            desc: "You cannot change your job this afternoon, but you can micro-dose purpose. Dedicate 30 minutes tonight to a high-influence project, cause, or creative work that is entirely yours and aligns with your core values."
+                        },
+                        {
+                            title: "Bypassing Routine Monotony",
+                            desc: "Intentionally break your spatial routine. Change where you work, drive a different route home, or work in a dynamic, high-inspiration coffee shop. Environmental novelty sparks cognitive momentum."
+                        }
+                    ]
+                };
+            } else if (isHighDeficit) {
+                finalProfile = {
+                    title: "The Landmine (The Zero-Margin Reactive Grid)",
+                    tagline: "Somatic exhaustion combined with zero margin and high-vulnerability defensive structures.",
+                    analysis: "Your nervous system has zero shock absorber left. Because your daily schedule is entirely packed with transactional duties (chores, work, driving) and has no dedicated release valves, any minor disruption—a flat tire, a missed phone call, or a lost key—triggers a complete, chaotic emergency state.",
+                    relation: "Because you are constantly at zero margin, you have no patience or warmth to offer. You react with high irritability to your partner, then pull away into deep, resentful silence. You expect them to read your mind, and when they can't, you convince yourself that you are totally alone in this relationship.",
+                    protocols: [
+                        {
+                            title: "Befriending the Dumbbell",
+                            desc: "Keep heavy weights right beside your desk. The second you feel a spike of zero-margin panic, drop and perform 15 heavy goblet squats. Physical loading forces your nervous system to ground itself."
+                        },
+                        {
+                            title: "The Hard Boundary Audit",
+                            desc: "Write down your daily tasks. Identify one obligation where you are over-functioning to compensate for someone else's laziness. Say no and step back 20%. Reclaim that margin."
+                        },
+                        {
+                            title: "Spicy & Bold Calorie Input",
+                            desc: "When margin is low, digestion slows. Eat high-calorie, nutrient-rich meals with bold spices and hot sauce. Intense sensory flavors wake up stagnant digestive systems and spark vitality."
+                        }
+                    ]
+                };
+            } else {
+                // Fallback default balanced profile
+                finalProfile = {
+                    title: "The Stagnant Catalyst (Trapped Potential)",
+                    tagline: "Baseline exhaustion from routines with no active channel to manifest physical or creative drive.",
+                    analysis: "You aren't fundamentally broken—you are just stagnant. Your life is filled with correct, logical routines (paying bills, eating right, routine tasks), but lacks any kinetic sparks or raw self-expression. Your biology is slowly winding down and hoarding energy, mistaking stagnation for safety.",
+                    relation: "Your relationship has slipped into a monotonous rhythm. You go through the motions of partnership but lack the creative spark to initiate play, exploration, or raw intimacy, making both of you feel slightly bored and detached.",
+                    protocols: [
+                        {
+                            title: "Somatic Shocks (Cold/Heavy)",
+                            desc: "Break the mold. Use sudden cold exposure or perform raw, heavy lifting at home for 5 minutes daily to jump-start stagnant hormone production and boost energy baselines."
+                        },
+                        {
+                            title: "Lower the Output Expectations",
+                            desc: "Stop trying to write a masterpiece or get the perfect physique on day one. Do the messiest, easiest first step. Push through the friction of starting with zero expectations of quality."
+                        },
+                        {
+                            title: "Dopamine-Sourcing Boundaries",
+                            desc: "Identify one task that actively drains your energy and yields no return. Cut it out. Spend that saved energy on physical movement or raw, unfiltered creative projects."
+                        }
+                    ]
+                };
+            }
+
+            // Apply to UI
+            document.getElementById('result-title').innerText = finalProfile.title;
+            document.getElementById('result-tagline').innerText = `"${finalProfile.tagline}"`;
+            document.getElementById('result-analysis').innerText = finalProfile.analysis;
+            document.getElementById('result-relation').innerText = finalProfile.relation;
+
+            // Load Protocol Cards
+            const stepsContainer = document.getElementById('protocol-steps-container');
+            stepsContainer.innerHTML = '';
+
+            finalProfile.protocols.forEach((step, index) => {
+                const card = document.createElement('div');
+                card.className = "p-5 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 text-xs font-bold font-header">
+                            0${index + 1}
+                        </span>
+                        <h4 class="font-header font-bold text-white text-sm tracking-wide uppercase">${step.title}</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">${step.desc}</p>
+                    </div>
+                `;
+                stepsContainer.appendChild(card);
+            });
+        }
+
+        // Restart Tool
+        function resetDiagnostic() {
+            state.currentStep = 0;
+            state.somaticLoad = 0;
+            state.outletDeficit = 0;
+            state.purposeVoid = 0;
+            state.relationalDefense = 'None';
+            state.path = 'START';
+
+            document.getElementById('welcome-card').classList.remove('hidden');
+            document.getElementById('question-card').classList.add('hidden');
+            document.getElementById('result-card').classList.add('hidden');
+
+            updateDashboardUI();
+        }
+
+        // Run baseline setup
+        updateDashboardUI();
+    </script>
+</body>
+</html>
